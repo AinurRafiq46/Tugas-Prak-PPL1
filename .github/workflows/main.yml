@@ -1,0 +1,17 @@
+name: API CI/CS Workflow
+on: [push, pull_request]
+
+jobs:
+  test-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Simulasi Unit Testing (CI)
+        run: echo "Test berjalan sukses!"
+
+      - name: Check for Secrets (CS)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
